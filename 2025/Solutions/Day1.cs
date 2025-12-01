@@ -34,14 +34,8 @@ public class Day1() : Solution(1)
             var directionCode = instruction[0];
             var number = int.Parse(instruction[1..]);
 
-            if (number > 100)
-                zeroHits += number / 100;
-
-
-            if (directionCode == 'R')
-                _currentAngle += number % 100;
-            else
-                _currentAngle -= number % 100;
+            zeroHits += (number > 100) ? number / 100 : 0;
+            _currentAngle += (directionCode == 'R') ? number % 100 : -(number % 100);
 
             if (_currentAngle >= 100 || (_currentAngle <= 0 && angle > 0))
                 zeroHits++;
@@ -57,8 +51,6 @@ public class Day1() : Solution(1)
                     _currentAngle += 100;
                 }
             }
-
-
             angle = _currentAngle;
         }
 
