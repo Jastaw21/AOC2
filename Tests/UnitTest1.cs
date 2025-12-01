@@ -26,6 +26,7 @@ public class HelperTests
         // positive wraparounds work
         Assert.That(AOC_Helpers.WrapCount(95, 60, 0, 99), Is.EqualTo(1));
         Assert.That(AOC_Helpers.WrapCount(50, 1000, 0, 99), Is.EqualTo(10));
+        Assert.That(AOC_Helpers.WrapCount(0, 22, 0, 10), Is.EqualTo(2));
 
         // non wrappers work
         Assert.That(AOC_Helpers.WrapCount(82, -30, 0, 99), Is.EqualTo(0));
@@ -33,9 +34,11 @@ public class HelperTests
         
         // on the noses work
         Assert.That(AOC_Helpers.WrapCount(52, 48, 0, 99), Is.EqualTo(1));
+        Assert.That(AOC_Helpers.WrapCount(52, 148, 0, 99), Is.EqualTo(2));
 
         // negative wraparounds work
         Assert.That(AOC_Helpers.WrapCount(50, -68, 0, 99), Is.EqualTo(1));
         Assert.That(AOC_Helpers.WrapCount(14, -82, 0, 99), Is.EqualTo(1));
+        Assert.That(AOC_Helpers.WrapCount(50, -1000, 0, 99), Is.EqualTo(10));
     }
 }
