@@ -3,9 +3,14 @@ using System.IO;
 
 public class FileReader
 {
-    public FileReader(string path)
+    public FileReader(string fileName, bool test = false)
     {
-        Read(path);
+        if (!test)
+            Read("Inputs/" + fileName);
+
+        else
+            Read(fileName);
+        
     }
 
     public List<string> RawData { get; } = new List<string>();
@@ -57,6 +62,34 @@ public class FileReader
 
     }
 
+    public List<string> GetCommaSeperatedInput()
+    {
+        var returnList = new List<string>();
+        foreach (var line in RawData)
+        {
+            var builtString = "";
+
+            foreach (var character in line)
+            {
+                if (character == ',')
+                {
+                    returnList.Add(builtString);
+                    builtString = "";
+                }
+
+                else
+                {
+                    builtString += character;
+                }
+            }
+            
+            returnList.Add(builtString);
+
+        }
+
+        return returnList;
+    }
+
 
     public int Lines() => RawData.Count;
     public int Columns() => RawData[0].Length;
@@ -64,7 +97,7 @@ public class FileReader
     private void Read(string path)
     {
         var exePath = AppDomain.CurrentDomain.BaseDirectory;
-        var filePath = Path.Combine(exePath, "Inputs", path + ".txt");
+        var filePath = Path.Combine(exePath, path + ".txt");
 
         using (var sr = new StreamReader(filePath))
         {

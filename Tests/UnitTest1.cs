@@ -41,4 +41,15 @@ public class HelperTests
         Assert.That(AOC_Helpers.WrapCount(14, -82, 0, 99), Is.EqualTo(1));
         Assert.That(AOC_Helpers.WrapCount(50, -1000, 0, 99), Is.EqualTo(10));
     }
+
+    [Test]
+    public void CommaSeperated()
+    {
+        FileReader reader = new FileReader("CommaSeperatedTest", true);
+        List<string> desiredList = ["a", "bg", "c", "d"];
+
+        var data = reader.GetCommaSeperatedInput();
+        
+        Assert.That(reader.GetCommaSeperatedInput(), Is.EqualTo(desiredList));
+    }
 }
