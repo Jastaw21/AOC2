@@ -1,4 +1,5 @@
-﻿from pathlib import Path
+﻿import sys
+from pathlib import Path
 
 precursor = """using Shared;
 
@@ -42,5 +43,11 @@ def make_input_file(file):
     file.write("Not Implemented")
 
 
+def main():
+    day_to_make = input("Input Day Number")
+    day_to_make = int(day_to_make)
+    make_day(day_to_make)
+
+
 if __name__ == "__main__":
-    make_day(2)
+    main()
