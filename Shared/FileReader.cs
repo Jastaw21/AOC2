@@ -1,4 +1,5 @@
 ﻿namespace Shared;
+
 using System.IO;
 
 public class FileReader
@@ -10,7 +11,6 @@ public class FileReader
 
         else
             Read(fileName);
-        
     }
 
     public List<string> RawData { get; } = new List<string>();
@@ -59,7 +59,6 @@ public class FileReader
     public List<int> GetLinesAsInt()
     {
         return RawData.Select(int.Parse).ToList();
-
     }
 
     public List<string> GetCommaSeperatedInput()
@@ -82,12 +81,21 @@ public class FileReader
                     builtString += character;
                 }
             }
-            
-            returnList.Add(builtString);
 
+            returnList.Add(builtString);
         }
 
         return returnList;
+    }
+
+    public char? GetCharacterByRowCol(int row, int col)
+    {
+       if (row < 0 || row >= RawData.Count)
+            return null;
+        if (col < 0 || col >= RawData[row].Length)
+            return null;
+
+        return RawData[row][col];
     }
 
 

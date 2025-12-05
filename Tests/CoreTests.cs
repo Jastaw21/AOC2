@@ -14,4 +14,24 @@ public class CoreTests
 
         Assert.That(reader.GetCommaSeperatedInput(), Is.EqualTo(desiredList));
     }
+
+    [Test]
+    public void GetCharacter()
+    {
+        FileReader reader = new FileReader("MatrixInputTest", true);
+        
+        
+        // out of bounds
+        Assert.That(reader.GetCharacterByRowCol(10,1), Is.Null);
+        Assert.That(reader.GetCharacterByRowCol(1,10), Is.Null);
+        Assert.That(reader.GetCharacterByRowCol(10,10), Is.Null);
+        Assert.That(reader.GetCharacterByRowCol(-1,10), Is.Null);
+        Assert.That(reader.GetCharacterByRowCol(10,-1), Is.Null);
+        Assert.That(reader.GetCharacterByRowCol(-10,-10), Is.Null);
+        
+        // in bounds
+        Assert.That(reader.GetCharacterByRowCol(0,0), Is.EqualTo('.'));
+        Assert.That(reader.GetCharacterByRowCol(0,3), Is.EqualTo('@'));
+    }
+    
 }
