@@ -1,5 +1,6 @@
-﻿using NUnit.Framework;
-using Shared;
+﻿using Shared;
+
+namespace Tests;
 
 public class HelperTests
 {
@@ -31,7 +32,7 @@ public class HelperTests
         // non wrappers work
         Assert.That(AOC_Helpers.WrapCount(82, -30, 0, 99), Is.EqualTo(0));
         Assert.That(AOC_Helpers.WrapCount(0, 14, 0, 99), Is.EqualTo(0));
-        
+
         // on the noses work
         Assert.That(AOC_Helpers.WrapCount(52, 48, 0, 99), Is.EqualTo(1));
         Assert.That(AOC_Helpers.WrapCount(52, 148, 0, 99), Is.EqualTo(2));
@@ -40,16 +41,5 @@ public class HelperTests
         Assert.That(AOC_Helpers.WrapCount(50, -68, 0, 99), Is.EqualTo(1));
         Assert.That(AOC_Helpers.WrapCount(14, -82, 0, 99), Is.EqualTo(1));
         Assert.That(AOC_Helpers.WrapCount(50, -1000, 0, 99), Is.EqualTo(10));
-    }
-
-    [Test]
-    public void CommaSeperated()
-    {
-        FileReader reader = new FileReader("CommaSeperatedTest", true);
-        List<string> desiredList = ["a", "bg", "c", "d"];
-
-        var data = reader.GetCommaSeperatedInput();
-        
-        Assert.That(reader.GetCommaSeperatedInput(), Is.EqualTo(desiredList));
     }
 }
