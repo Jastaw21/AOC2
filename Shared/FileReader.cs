@@ -1,4 +1,6 @@
-﻿namespace Shared;
+﻿using System.Globalization;
+
+namespace Shared;
 
 using System.IO;
 
@@ -90,12 +92,27 @@ public class FileReader
 
     public char? GetCharacterByRowCol(int row, int col)
     {
-       if (row < 0 || row >= RawData.Count)
+        if (row < 0 || row >= RawData.Count)
             return null;
         if (col < 0 || col >= RawData[row].Length)
             return null;
 
         return RawData[row][col];
+    }
+
+    public void SetCharacterByRowCol(int row, int col, char valueToSet)
+    {
+        if (row < 0 || row >= RawData.Count)
+            return;
+        if (col < 0 || col >= RawData[row].Length)
+            return;
+
+        // strings are immutable, so have to do this silly dance
+        var originalStringAsArray = RawData[row].ToCharArray();
+        originalStringAsArray[col] = valueToSet;
+
+        // overwrite the whole row
+        RawData[row] = new string(originalStringAsArray);
     }
 
 
