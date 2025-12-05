@@ -42,5 +42,20 @@ public class CoreTests
         reader.SetCharacterByRowCol(0,0,'V');
         Assert.That(reader.GetCharacterByRowCol(0,0), Is.EqualTo('V'));
     }
-    
+
+    [Test]
+    public void LinesBeforeAndAfter()
+    {
+        var reader = new FileReader("SeperatedSections", true);
+
+        var before = reader.GetLinesBefore(SeperatorType.BlankRow);
+        var after = reader.GetLinesAfter(SeperatorType.BlankRow);
+
+        List<string> desiredBeforeList = ["123", "123", "123"];
+        Assert.That(before,Is.EqualTo(desiredBeforeList));
+        
+        List<string> desiredAfterList = ["lol", "lol", "lol"];
+        Assert.That(after,Is.EqualTo(desiredAfterList));
+        
+    }
 }

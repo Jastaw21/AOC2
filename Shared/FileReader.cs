@@ -4,6 +4,12 @@ namespace Shared;
 
 using System.IO;
 
+public enum SeperatorType
+{
+    BlankRow,
+    Special
+}
+
 public class FileReader
 {
     public FileReader(string fileName, bool test = false)
@@ -115,6 +121,41 @@ public class FileReader
         RawData[row] = new string(originalStringAsArray);
     }
 
+    public List<string> GetLinesBefore(SeperatorType seperatorLine)
+    {
+        List<string> linesBefore = [];
+
+        foreach (var line in RawData)
+        {
+            if (line == "" && seperatorLine == SeperatorType.BlankRow)
+            {
+                return linesBefore;
+            }
+
+            linesBefore.Add(line);
+        }
+
+        return new List<string>();
+    }
+
+    public List<string> GetLinesAfter(SeperatorType seperatorLine)
+    {
+        List<string> linesAfter = [];
+        var hasReachedSep = false;
+        foreach (var line in RawData)
+        {
+            if (line == "" && seperatorLine == SeperatorType.BlankRow)
+            {
+                hasReachedSep = true;
+                continue;
+            }
+
+            if (hasReachedSep)
+                linesAfter.Add(line);
+        }
+
+        return linesAfter;
+    }
 
     public int Lines() => RawData.Count;
     public int Columns() => RawData[0].Length;
