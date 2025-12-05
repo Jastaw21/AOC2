@@ -36,7 +36,7 @@ def write_cs(day, file):
     file.write("return new Answer<int>(0,1);}\n\n")
 
     file.write("\n protected override IAnswer Part2()\n{")
-    file.write("return new Answer<int>(0,1);}\n\n}")
+    file.write("return new Answer<int>(0,2);}\n\n}")
 
 
 def make_input_file(file):
