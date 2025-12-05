@@ -21,7 +21,7 @@ public class BatteryBank
             var subIndex = index + 1;
             while (subIndex < batteryInput.Length)
             {
-                string comboString = "";
+                var comboString = "";
                 comboString += batteryInput[index];
                 comboString += batteryInput[subIndex];
 
@@ -46,7 +46,7 @@ public class BatteryBank
         var start = 0;
         ulong value = 0;
 
-        for (int digit = 0; digit < numberOfDigits; digit++)
+        for (var digit = 0; digit < numberOfDigits; digit++)
         {
             var end = Joltages.Count - (numberOfDigits - digit);
             var range = Joltages[start..(end + 1)];
@@ -80,7 +80,7 @@ public class Day3() : Solution(3)
         foreach (var inputLine in Data.RawData)
         {
             var batteryBank = new BatteryBank(inputLine);
-            ulong result = batteryBank.MaxDigit(12);
+            var result = batteryBank.MaxDigit(12);
             Console.WriteLine(result);
             joltageSum += result;
         }

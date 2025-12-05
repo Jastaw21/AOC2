@@ -6,7 +6,7 @@ public class Day1() : Solution(1)
 {
     protected override IAnswer Part1()
     {
-        int _currentAngle = 50;
+        var _currentAngle = 50;
         var zeroHits = 0;
         foreach (var instruction in Data.RawData)
         {
@@ -26,7 +26,7 @@ public class Day1() : Solution(1)
     protected override IAnswer Part2()
     {
         var angle = 50;
-        int _currentAngle = 50;
+        var _currentAngle = 50;
         var zeroHits = 0;
 
         foreach (var instruction in Data.RawData)
