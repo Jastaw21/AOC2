@@ -42,4 +42,23 @@ public class HelperTests
         Assert.That(AOC_Helpers.WrapCount(14, -82, 0, 99), Is.EqualTo(1));
         Assert.That(AOC_Helpers.WrapCount(50, -1000, 0, 99), Is.EqualTo(10));
     }
+
+    [Test]
+    public void TextBefore()
+    {
+        var testString = "Test-123";
+        // finds sep
+        Assert.That(AOC_Helpers.TextBefore(testString,'-'), Is.EqualTo("Test"));
+        
+        // non found sep is unmodified string
+        Assert.That(AOC_Helpers.TextBefore(testString,'x'), Is.EqualTo(testString));
+    }
+    
+    [Test]
+    public void TextAfter()
+    {
+        var testString = "Test-123";
+        Assert.That(AOC_Helpers.TextAfter(testString,'-'), Is.EqualTo("123"));
+        Assert.That(AOC_Helpers.TextAfter(testString,'x'), Is.EqualTo(testString));
+    }
 }
