@@ -7,7 +7,7 @@ namespace _2025
     {
         static void Main(string[] args)
         {
-            List<int> daysToSolve = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+            List<int> daysToSolve = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
             var individualDayTypes = Assembly.GetExecutingAssembly()
                 .GetTypes()
                 .Where(t =>  t.IsSubclassOf(typeof(Solution)))
